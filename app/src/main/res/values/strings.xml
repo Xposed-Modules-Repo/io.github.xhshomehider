@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小红书首页屏蔽</string>
+    <string name="xposed_description">仅隐藏小红书首页推荐瀑布流（纯客户端 UI 隐藏，不碰网络层/不改埋点），把小红书当搜索引擎用。</string>
+</resources>

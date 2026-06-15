@@ -1,0 +1,31 @@
+# Build outputs
+/build/
+/app/build/
+**/build/
+
+# Gradle
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local config (machine-specific, contains local SDK path)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keystore / signing (never commit secrets)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# Misc temp
+*.log
+*.png
+ui_dump.xml

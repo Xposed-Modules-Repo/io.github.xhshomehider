@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Xposed 作用域：只勾选小红书一个 App -->
+    <string-array name="xposed_scope">
+        <item>com.xingin.xhs</item>
+    </string-array>
+</resources>
