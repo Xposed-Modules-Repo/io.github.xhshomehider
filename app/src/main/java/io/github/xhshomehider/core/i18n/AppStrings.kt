@@ -95,6 +95,15 @@ data class AppStrings(
     val hourLabel: (hour: Int) -> String,
     val minuteLabel: (minute: Int) -> String,
 
+    val sectionBottomBarTitle: String,
+    val sectionBottomBarSubtitle: String,
+    val toggleHideMarketTitle: String,
+    val toggleHideMarketSubtitle: String,
+    val toggleHidePostTitle: String,
+    val toggleHidePostSubtitle: String,
+    val toggleHideMessagesTitle: String,
+    val toggleHideMessagesSubtitle: String,
+
     val sectionOverlayTitle: String,
     val sectionOverlaySubtitle: String,
     val toggleAllowFollowTitle: String,
@@ -317,6 +326,15 @@ data class AppStrings(
             hourLabel = { h -> "小时：$h" },
             minuteLabel = { m -> "分钟：${String.format(Locale.US, "%02d", m)}" },
 
+            sectionBottomBarTitle = "底部导航栏精简（可选）",
+            sectionBottomBarSubtitle = "默认全部关闭；按需隐藏多余入口，把小红书变成纯粹的搜索工具",
+            toggleHideMarketTitle = "隐藏「市集」入口",
+            toggleHideMarketSubtitle = "移除底部市集/购物标签，避免逛着逛着开始买东西",
+            toggleHidePostTitle = "隐藏「+」发布按钮",
+            toggleHidePostSubtitle = "移除底部中间发布入口，专注搜索与查阅笔记",
+            toggleHideMessagesTitle = "隐藏「消息」入口",
+            toggleHideMessagesSubtitle = "移除底部消息标签与未读红点，彻底隔绝消息打扰",
+
             sectionOverlayTitle = "范围、外观与静音",
             sectionOverlaySubtitle = "默认自适应小红书深浅主题，支持实时预览效果",
             toggleAllowFollowTitle = "放行「关注」页",
@@ -517,6 +535,15 @@ data class AppStrings(
             curfewDialogEndTitle = "Curfew end time",
             hourLabel = { h -> "Hour: $h" },
             minuteLabel = { m -> "Minute: ${String.format(Locale.US, "%02d", m)}" },
+
+            sectionBottomBarTitle = "Bottom Bar Cleanup (Optional)",
+            sectionBottomBarSubtitle = "All off by default; hide extra tabs to turn Xiaohongshu into a pure search tool",
+            toggleHideMarketTitle = "Hide Market tab",
+            toggleHideMarketSubtitle = "Removes the shopping/market tab from the bottom bar",
+            toggleHidePostTitle = "Hide + Post button",
+            toggleHidePostSubtitle = "Removes the center create/post button from the bottom bar",
+            toggleHideMessagesTitle = "Hide Messages tab",
+            toggleHideMessagesSubtitle = "Removes the Messages tab and unread badge from the bottom bar",
 
             sectionOverlayTitle = "Scope, Appearance & Audio",
             sectionOverlaySubtitle = "Adapts to Xiaohongshu light/dark theme with live preview",

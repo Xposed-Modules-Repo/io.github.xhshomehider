@@ -24,6 +24,9 @@ object BridgeContract {
     const val KEY_MUTE_PLAYER = "mute_player"
     const val KEY_ALLOW_FOLLOW_TAB = "allow_follow_tab"
     const val KEY_ADAPTIVE_OVERLAY_THEME = "adaptive_overlay_theme"
+    const val KEY_HIDE_MARKET_TAB = "hide_market_tab"
+    const val KEY_HIDE_POST_BUTTON = "hide_post_button"
+    const val KEY_HIDE_MESSAGES_TAB = "hide_messages_tab"
     const val KEY_SHOW_HINT = "show_hint"
     const val KEY_CUSTOM_QUOTE = "custom_quote"
     const val KEY_SHOW_QUOTA_ON_OVERLAY = "show_quota_on_overlay"
@@ -80,6 +83,9 @@ object BridgeContract {
         putBoolean(KEY_MUTE_PLAYER, c.mutePlayer)
         putBoolean(KEY_ALLOW_FOLLOW_TAB, c.allowFollowTab)
         putBoolean(KEY_ADAPTIVE_OVERLAY_THEME, c.adaptiveOverlayTheme)
+        putBoolean(KEY_HIDE_MARKET_TAB, c.hideMarketTab)
+        putBoolean(KEY_HIDE_POST_BUTTON, c.hidePostButton)
+        putBoolean(KEY_HIDE_MESSAGES_TAB, c.hideMessagesTab)
         putBoolean(KEY_SHOW_HINT, c.showHint)
         putString(KEY_CUSTOM_QUOTE, c.customQuote)
         putBoolean(KEY_SHOW_QUOTA_ON_OVERLAY, c.showQuotaOnOverlay)
@@ -111,6 +117,9 @@ object BridgeContract {
         mutePlayer = b.getBoolean(KEY_MUTE_PLAYER, ModuleConfig.DEFAULT_MUTE_PLAYER),
         allowFollowTab = b.getBoolean(KEY_ALLOW_FOLLOW_TAB, ModuleConfig.DEFAULT_ALLOW_FOLLOW_TAB),
         adaptiveOverlayTheme = b.getBoolean(KEY_ADAPTIVE_OVERLAY_THEME, ModuleConfig.DEFAULT_ADAPTIVE_OVERLAY_THEME),
+        hideMarketTab = b.getBoolean(KEY_HIDE_MARKET_TAB, ModuleConfig.DEFAULT_HIDE_MARKET_TAB),
+        hidePostButton = b.getBoolean(KEY_HIDE_POST_BUTTON, ModuleConfig.DEFAULT_HIDE_POST_BUTTON),
+        hideMessagesTab = b.getBoolean(KEY_HIDE_MESSAGES_TAB, ModuleConfig.DEFAULT_HIDE_MESSAGES_TAB),
         showHint = b.getBoolean(KEY_SHOW_HINT, ModuleConfig.DEFAULT_SHOW_HINT),
         customQuote = b.getString(KEY_CUSTOM_QUOTE, ModuleConfig.DEFAULT_QUOTE) ?: ModuleConfig.DEFAULT_QUOTE,
         showQuotaOnOverlay = b.getBoolean(KEY_SHOW_QUOTA_ON_OVERLAY, ModuleConfig.DEFAULT_SHOW_QUOTA_ON_OVERLAY),

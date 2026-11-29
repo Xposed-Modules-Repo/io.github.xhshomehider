@@ -289,30 +289,36 @@ fun OverlayMockCard(
             }
         }
 
-        // 模拟小红书底部导航栏（保留消息与我）
+        // 模拟小红书底部导航栏（实时联动隐藏市集 / 发布 + / 消息开关）
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(navBg)
                 .padding(horizontal = 22.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(s.mockNavHome, color = navActive, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-            Text(s.mockNavMarket, color = navInactive, fontSize = 11.sp)
-            Surface(
-                shape = RoundedCornerShape(6.dp),
-                color = navPlusBg
-            ) {
-                Text(
-                    text = "+",
-                    color = Color.White,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 1.dp)
-                )
+            if (!config.hideMarketTab) {
+                Text(s.mockNavMarket, color = navInactive, fontSize = 11.sp)
             }
-            Text(s.mockNavInbox, color = navInactive, fontSize = 11.sp)
+            if (!config.hidePostButton) {
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = navPlusBg
+                ) {
+                    Text(
+                        text = "+",
+                        color = Color.White,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 1.dp)
+                    )
+                }
+            }
+            if (!config.hideMessagesTab) {
+                Text(s.mockNavInbox, color = navInactive, fontSize = 11.sp)
+            }
             Text(s.mockNavMe, color = navInactive, fontSize = 11.sp)
         }
     }

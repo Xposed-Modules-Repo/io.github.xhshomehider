@@ -35,6 +35,9 @@ data class ModuleConfig(
     val mutePlayer: Boolean = DEFAULT_MUTE_PLAYER,
     val allowFollowTab: Boolean = DEFAULT_ALLOW_FOLLOW_TAB,
     val adaptiveOverlayTheme: Boolean = DEFAULT_ADAPTIVE_OVERLAY_THEME,
+    val hideMarketTab: Boolean = DEFAULT_HIDE_MARKET_TAB,
+    val hidePostButton: Boolean = DEFAULT_HIDE_POST_BUTTON,
+    val hideMessagesTab: Boolean = DEFAULT_HIDE_MESSAGES_TAB,
     val showHint: Boolean = DEFAULT_SHOW_HINT,
     val customQuote: String = DEFAULT_QUOTE,
     val showQuotaOnOverlay: Boolean = DEFAULT_SHOW_QUOTA_ON_OVERLAY,
@@ -88,6 +91,9 @@ data class ModuleConfig(
         const val DEFAULT_MUTE_PLAYER = true
         const val DEFAULT_ALLOW_FOLLOW_TAB = false // 默认连同关注页一并屏蔽，可在规则页放行
         const val DEFAULT_ADAPTIVE_OVERLAY_THEME = true // 默认跟随小红书浅色/深色主题
+        const val DEFAULT_HIDE_MARKET_TAB = false // 可选隐藏底部「市集」Tab（默认关闭）
+        const val DEFAULT_HIDE_POST_BUTTON = false // 可选隐藏底部「+」发布按钮（默认关闭）
+        const val DEFAULT_HIDE_MESSAGES_TAB = false // 可选隐藏底部「消息」Tab（默认关闭）
         const val DEFAULT_SHOW_HINT = false // 默认关闭提示语，极简留白
         const val DEFAULT_QUOTE = "打开小红书，本来想搜什么？"
         const val DEFAULT_SHOW_QUOTA_ON_OVERLAY = true

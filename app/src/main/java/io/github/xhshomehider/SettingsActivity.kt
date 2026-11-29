@@ -138,6 +138,15 @@ class SettingsActivity : ComponentActivity() {
         if (ex.containsKey(BridgeContract.KEY_ADAPTIVE_OVERLAY_THEME)) {
             cur = cur.copy(adaptiveOverlayTheme = ex.getBoolean(BridgeContract.KEY_ADAPTIVE_OVERLAY_THEME)); handled = true
         }
+        if (ex.containsKey(BridgeContract.KEY_HIDE_MARKET_TAB)) {
+            cur = cur.copy(hideMarketTab = ex.getBoolean(BridgeContract.KEY_HIDE_MARKET_TAB)); handled = true
+        }
+        if (ex.containsKey(BridgeContract.KEY_HIDE_POST_BUTTON)) {
+            cur = cur.copy(hidePostButton = ex.getBoolean(BridgeContract.KEY_HIDE_POST_BUTTON)); handled = true
+        }
+        if (ex.containsKey(BridgeContract.KEY_HIDE_MESSAGES_TAB)) {
+            cur = cur.copy(hideMessagesTab = ex.getBoolean(BridgeContract.KEY_HIDE_MESSAGES_TAB)); handled = true
+        }
         if (ex.containsKey(BridgeContract.KEY_SHOW_HINT)) {
             cur = cur.copy(showHint = ex.getBoolean(BridgeContract.KEY_SHOW_HINT)); handled = true
         }

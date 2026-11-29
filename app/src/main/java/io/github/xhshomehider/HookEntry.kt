@@ -5,6 +5,7 @@ import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.callbacks.XC_LoadPackage
 import io.github.xhshomehider.core.model.ModuleConfig
 import io.github.xhshomehider.hook.XhsAudioSilencer
+import io.github.xhshomehider.hook.XhsBottomBarGuard
 import io.github.xhshomehider.hook.XhsFeedGuard
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -28,7 +29,10 @@ class HookEntry : IXposedHookLoadPackage {
             val silencer = XhsAudioSilencer()
             silencer.install()
 
-            val feedGuard = XhsFeedGuard(silencer)
+            val bottomBarGuard = XhsBottomBarGuard()
+            bottomBarGuard.install()
+
+            val feedGuard = XhsFeedGuard(silencer, bottomBarGuard)
             feedGuard.install(lpparam.classLoader)
         } catch (t: Throwable) {
             XLog.e("主入口安装 Hook 异常（已忽略，不影响小红书运行）", t)

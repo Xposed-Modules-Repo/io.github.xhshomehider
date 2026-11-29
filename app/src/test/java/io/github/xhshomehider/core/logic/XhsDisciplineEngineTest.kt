@@ -27,6 +27,9 @@ class XhsDisciplineEngineTest {
         assertFalse(defaultConfig.showHint)
         assertFalse(defaultConfig.allowFollowTab)
         assertTrue(defaultConfig.adaptiveOverlayTheme)
+        assertFalse(defaultConfig.hideMarketTab)
+        assertFalse(defaultConfig.hidePostButton)
+        assertFalse(defaultConfig.hideMessagesTab)
         assertEquals(FloatingPillMode.LAST_MINUTE, defaultConfig.floatingPillMode)
         assertEquals(AppLanguage.SYSTEM, defaultConfig.language)
         assertFalse(defaultConfig.dailyLimitEnabled)
@@ -178,5 +181,35 @@ class XhsDisciplineEngineTest {
         assertEquals("2 小时", zh.formatDuration(120))
         assertEquals("2h", en.formatDuration(120))
         assertEquals("What did you open Xiaohongshu to search for?", en.resolveQuote(ModuleConfig.DEFAULT_QUOTE))
+    }
+
+    @Test
+    fun bottomBarMatcherClassifiesReal956TabsAndNeverHidesHomeOrMe() {
+        assertTrue(XhsBottomBarMatcher.isBottomBarContainer("com.xingin.xhs.homepage.tabbar.TabBarView"))
+        assertFalse(XhsBottomBarMatcher.isBottomBarContainer("android.widget.LinearLayout"))
+
+        assertEquals(BottomTabKind.HOME, XhsBottomBarMatcher.classifyTab("index_home", "Home", "Home"))
+        assertEquals(BottomTabKind.MARKET, XhsBottomBarMatcher.classifyTab("index_store", "Market", "Market"))
+        assertEquals(BottomTabKind.POST, XhsBottomBarMatcher.classifyTab("index_post", "release", null))
+        assertEquals(BottomTabKind.MESSAGES, XhsBottomBarMatcher.classifyTab("index_message", "Messages，99+Unread Messages", "Messages"))
+        assertEquals(BottomTabKind.ME, XhsBottomBarMatcher.classifyTab("index_me", "Me", "Me"))
+
+        // Fallback matching when resource IDs change in future versions
+        assertEquals(BottomTabKind.MARKET, XhsBottomBarMatcher.classifyTab(null, "市集", "市集"))
+        assertEquals(BottomTabKind.POST, XhsBottomBarMatcher.classifyTab(null, "发布", null))
+        assertEquals(BottomTabKind.MESSAGES, XhsBottomBarMatcher.classifyTab(null, "消息", "消息"))
+
+        // Toggle evaluation & master pause override
+        val allHiddenCfg = defaultConfig.copy(hideMarketTab = true, hidePostButton = true, hideMessagesTab = true)
+        assertTrue(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.MARKET, allHiddenCfg))
+        assertTrue(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.POST, allHiddenCfg))
+        assertTrue(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.MESSAGES, allHiddenCfg))
+        assertFalse(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.HOME, allHiddenCfg))
+        assertFalse(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.ME, allHiddenCfg))
+
+        val pausedCfg = allHiddenCfg.copy(masterEnabled = false)
+        assertFalse(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.MARKET, pausedCfg))
+        assertFalse(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.POST, pausedCfg))
+        assertFalse(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.MESSAGES, pausedCfg))
     }
 }

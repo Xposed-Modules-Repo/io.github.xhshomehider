@@ -80,7 +80,7 @@ object HostBridgeClient {
                 lastLoadedVersion = parsed.configVersion
                 refreshTodayUsageLocked(ctx)
                 if (changed) {
-                    XLog.i("配置同步完成 ver=${parsed.configVersion} master=${parsed.masterEnabled} allowFollow=${parsed.allowFollowTab} adaptive=${parsed.adaptiveOverlayTheme}")
+                    XLog.i("配置同步完成 ver=${parsed.configVersion} master=${parsed.masterEnabled} allowFollow=${parsed.allowFollowTab} adaptive=${parsed.adaptiveOverlayTheme} hideBottom=${parsed.hideMarketTab}/${parsed.hidePostButton}/${parsed.hideMessagesTab}")
                 }
                 changed
             } else {

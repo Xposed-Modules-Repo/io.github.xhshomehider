@@ -28,6 +28,9 @@ class LocalStore(context: Context) {
         mutePlayer = configPrefs.getBoolean(BridgeContract.KEY_MUTE_PLAYER, ModuleConfig.DEFAULT_MUTE_PLAYER),
         allowFollowTab = configPrefs.getBoolean(BridgeContract.KEY_ALLOW_FOLLOW_TAB, ModuleConfig.DEFAULT_ALLOW_FOLLOW_TAB),
         adaptiveOverlayTheme = configPrefs.getBoolean(BridgeContract.KEY_ADAPTIVE_OVERLAY_THEME, ModuleConfig.DEFAULT_ADAPTIVE_OVERLAY_THEME),
+        hideMarketTab = configPrefs.getBoolean(BridgeContract.KEY_HIDE_MARKET_TAB, ModuleConfig.DEFAULT_HIDE_MARKET_TAB),
+        hidePostButton = configPrefs.getBoolean(BridgeContract.KEY_HIDE_POST_BUTTON, ModuleConfig.DEFAULT_HIDE_POST_BUTTON),
+        hideMessagesTab = configPrefs.getBoolean(BridgeContract.KEY_HIDE_MESSAGES_TAB, ModuleConfig.DEFAULT_HIDE_MESSAGES_TAB),
         showHint = configPrefs.getBoolean(BridgeContract.KEY_SHOW_HINT, ModuleConfig.DEFAULT_SHOW_HINT),
         customQuote = configPrefs.getString(BridgeContract.KEY_CUSTOM_QUOTE, ModuleConfig.DEFAULT_QUOTE) ?: ModuleConfig.DEFAULT_QUOTE,
         showQuotaOnOverlay = configPrefs.getBoolean(BridgeContract.KEY_SHOW_QUOTA_ON_OVERLAY, ModuleConfig.DEFAULT_SHOW_QUOTA_ON_OVERLAY),
@@ -66,6 +69,9 @@ class LocalStore(context: Context) {
             .putBoolean(BridgeContract.KEY_MUTE_PLAYER, clean.mutePlayer)
             .putBoolean(BridgeContract.KEY_ALLOW_FOLLOW_TAB, clean.allowFollowTab)
             .putBoolean(BridgeContract.KEY_ADAPTIVE_OVERLAY_THEME, clean.adaptiveOverlayTheme)
+            .putBoolean(BridgeContract.KEY_HIDE_MARKET_TAB, clean.hideMarketTab)
+            .putBoolean(BridgeContract.KEY_HIDE_POST_BUTTON, clean.hidePostButton)
+            .putBoolean(BridgeContract.KEY_HIDE_MESSAGES_TAB, clean.hideMessagesTab)
             .putBoolean(BridgeContract.KEY_SHOW_HINT, clean.showHint)
             .putString(BridgeContract.KEY_CUSTOM_QUOTE, clean.customQuote)
             .putBoolean(BridgeContract.KEY_SHOW_QUOTA_ON_OVERLAY, clean.showQuotaOnOverlay)

@@ -30,7 +30,10 @@ import java.util.WeakHashMap
  * - 实时响应总开关、放行关注页（allowFollowTab）、放风倒计时、主页一键提前结束与深浅主题切换；
  * - 拦截时隐藏瀑布流 RecyclerView 并挂载自适应遮罩，放风/关闭时立即恢复可见（零重启生效）。
  */
-class XhsFeedGuard(private val audioSilencer: XhsAudioSilencer) {
+class XhsFeedGuard(
+    private val audioSilencer: XhsAudioSilencer,
+    private val bottomBarGuard: XhsBottomBarGuard
+) {
 
     private val feedRoots = Collections.newSetFromMap(WeakHashMap<ViewGroup, Boolean>())
     private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
@@ -119,11 +122,15 @@ class XhsFeedGuard(private val audioSilencer: XhsAudioSilencer) {
         try {
             (XposedHelpers.callMethod(fragment, "getActivity") as? Activity)?.let {
                 currentActivityRef = WeakReference(it)
+                if (isResume || configChanged) {
+                    bottomBarGuard.syncForActivity(it)
+                }
             }
         } catch (_: Throwable) {}
 
         if (configChanged) {
             refreshAllTrackedRoots()
+            bottomBarGuard.syncTracked()
         }
 
         val config = HostBridgeClient.config

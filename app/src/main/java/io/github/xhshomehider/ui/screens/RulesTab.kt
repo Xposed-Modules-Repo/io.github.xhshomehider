@@ -301,7 +301,36 @@ fun RulesTab(
             }
         }
 
-        // 卡片 4：范围、外观与静音 + 实时缩略预览
+        // 卡片 4：底部导航栏精简（默认全部关闭）
+        item {
+            SectionCard(
+                title = s.sectionBottomBarTitle,
+                subtitle = s.sectionBottomBarSubtitle
+            ) {
+                SwitchRow(
+                    title = s.toggleHideMarketTitle,
+                    subtitle = s.toggleHideMarketSubtitle,
+                    checked = config.hideMarketTab,
+                    onCheckedChange = { onUpdateConfig(config.copy(hideMarketTab = it)) }
+                )
+
+                SwitchRow(
+                    title = s.toggleHidePostTitle,
+                    subtitle = s.toggleHidePostSubtitle,
+                    checked = config.hidePostButton,
+                    onCheckedChange = { onUpdateConfig(config.copy(hidePostButton = it)) }
+                )
+
+                SwitchRow(
+                    title = s.toggleHideMessagesTitle,
+                    subtitle = s.toggleHideMessagesSubtitle,
+                    checked = config.hideMessagesTab,
+                    onCheckedChange = { onUpdateConfig(config.copy(hideMessagesTab = it)) }
+                )
+            }
+        }
+
+        // 卡片 5：范围、外观与静音 + 实时缩略预览
         item {
             SectionCard(
                 title = s.sectionOverlayTitle,
