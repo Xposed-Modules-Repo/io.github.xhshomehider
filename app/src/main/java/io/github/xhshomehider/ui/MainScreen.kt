@@ -121,6 +121,7 @@ fun MainScreen(
                         installedHostVersion = installedHostVersion,
                         nowWallMs = nowWallMs,
                         onToggleMaster = { onUpdateConfig(config.copy(masterEnabled = it)) },
+                        onTogglePermanentBlock = { onUpdateConfig(config.copy(timerEnabled = !it)) },
                         onEndBrowseEarly = onEndBrowseEarly,
                         onOpenHost = onOpenHost,
                         onGoRules = { selectedTab = 1 }

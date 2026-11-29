@@ -156,6 +156,9 @@ class SettingsActivity : ComponentActivity() {
         if (ex.containsKey(BridgeContract.KEY_TIMER_ENABLED)) {
             cur = cur.copy(timerEnabled = ex.getBoolean(BridgeContract.KEY_TIMER_ENABLED)); handled = true
         }
+        if (ex.containsKey("permanent_block_mode")) {
+            cur = cur.copy(timerEnabled = !ex.getBoolean("permanent_block_mode")); handled = true
+        }
         if (ex.containsKey(BridgeContract.KEY_COOLDOWN_MIN)) {
             cur = cur.copy(cooldownMinutes = ex.getInt(BridgeContract.KEY_COOLDOWN_MIN)); handled = true
         }

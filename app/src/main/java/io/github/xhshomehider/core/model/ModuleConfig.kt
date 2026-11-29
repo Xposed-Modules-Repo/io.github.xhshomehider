@@ -65,6 +65,10 @@ data class ModuleConfig(
     val forceLockRequestedAtMs: Long = 0L,
     val configVersion: Long = 1L
 ) {
+    /** 永久屏蔽模式：开启后始终锁定首页并彻底移除「刷一会儿」入口（默认关闭）。 */
+    val permanentBlockMode: Boolean
+        get() = !timerEnabled
+
     fun sanitized(): ModuleConfig {
         val safeMax = maxSessionMinutes.coerceIn(5, 180)
         val safeDefault = defaultSessionMinutes.coerceIn(1, safeMax)

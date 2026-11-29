@@ -30,6 +30,7 @@ class XhsDisciplineEngineTest {
         assertFalse(defaultConfig.hideMarketTab)
         assertFalse(defaultConfig.hidePostButton)
         assertFalse(defaultConfig.hideMessagesTab)
+        assertFalse(defaultConfig.permanentBlockMode)
         assertEquals(FloatingPillMode.LAST_MINUTE, defaultConfig.floatingPillMode)
         assertEquals(AppLanguage.SYSTEM, defaultConfig.language)
         assertFalse(defaultConfig.dailyLimitEnabled)
@@ -211,5 +212,27 @@ class XhsDisciplineEngineTest {
         assertFalse(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.MARKET, pausedCfg))
         assertFalse(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.POST, pausedCfg))
         assertFalse(XhsBottomBarMatcher.shouldHideTab(BottomTabKind.MESSAGES, pausedCfg))
+    }
+
+    @Test
+    fun permanentBlockModeIsOffByDefaultAndOverridesActiveBreakImmediately() {
+        assertFalse(defaultConfig.permanentBlockMode)
+
+        val nowWall = 1_700_000_000_000L
+        val nowMono = 500_000L
+        val today = DailyUsageRecord("2026-11-29")
+        val (activeSnap, _) = DisciplineEngine.startSession(defaultConfig, 15, today, nowWall, nowMono)
+
+        // Turning on Permanent Block Mode immediately overrides an in-progress break
+        val permCfg = defaultConfig.copy(timerEnabled = false)
+        assertTrue(permCfg.permanentBlockMode)
+        val decision = DisciplineEngine.evaluateGate(
+            permCfg, activeSnap, today,
+            nowWallMs = nowWall + 2 * 60_000L,
+            nowElapsedMs = nowMono + 2 * 60_000L,
+            minuteOfDay = 12 * 60
+        ) as GateDecision.Block
+        assertEquals(BlockReason.TIMER_DISABLED, decision.reason)
+        assertFalse(decision.canStartBrowse)
     }
 }

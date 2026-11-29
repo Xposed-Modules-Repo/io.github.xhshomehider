@@ -346,6 +346,10 @@ class XhsFeedGuard(
 
     private fun refreshAllTrackedRoots(forceMuteCheck: Boolean = false) {
         val cfg = HostBridgeClient.config
+        if (cfg.permanentBlockMode) {
+            cancelScheduledTimers()
+            overlayRenderer.removeFloatingPill()
+        }
         val decision = evaluateNow()
         for (r in snapshotRoots()) {
             try {

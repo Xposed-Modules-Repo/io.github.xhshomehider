@@ -50,6 +50,7 @@ fun HomeTab(
     installedHostVersion: String?,
     nowWallMs: Long,
     onToggleMaster: (Boolean) -> Unit,
+    onTogglePermanentBlock: (Boolean) -> Unit,
     onEndBrowseEarly: () -> Unit,
     onOpenHost: () -> Unit,
     onGoRules: () -> Unit,
@@ -243,6 +244,35 @@ fun HomeTab(
                                 }
                             }
                         }
+                    }
+                }
+            }
+        }
+
+        // 2.5 永久屏蔽模式快捷开关（默认关闭）
+        if (config.masterEnabled) {
+            item {
+                Card(
+                    shape = RoundedCornerShape(22.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (config.permanentBlockMode) {
+                            MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLow
+                        }
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 18.dp, vertical = 14.dp)
+                    ) {
+                        SwitchRow(
+                            title = s.togglePermanentBlockTitle,
+                            subtitle = s.togglePermanentBlockSubtitle,
+                            checked = config.permanentBlockMode,
+                            onCheckedChange = onTogglePermanentBlock
+                        )
                     }
                 }
             }

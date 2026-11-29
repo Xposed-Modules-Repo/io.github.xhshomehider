@@ -102,18 +102,11 @@ object DisciplineEngine {
             return GateDecision.Allow(browseRemainingMs = 0L, isFromTimer = false)
         }
 
-        val browseLeft = browseRemainingMs(snapshot, nowWallMs, nowElapsedMs)
-        if (browseLeft > 0L) {
-            return GateDecision.Allow(browseRemainingMs = browseLeft, isFromTimer = true)
-        }
-
-        val cdLeft = cooldownRemainingMs(snapshot, nowWallMs, nowElapsedMs)
-        val curfewWindow = "${TimeFormatter.formatClockMinute(config.curfewStartMinute)} - ${TimeFormatter.formatClockMinute(config.curfewEndMinute)}"
-
         val dailyMaxMin = if (config.dailyLimitEnabled) config.dailyMaxMinutes else 0
         val dailyMaxSessions = if (config.dailyLimitEnabled) config.dailyMaxSessions else 0
 
-        if (!config.timerEnabled) {
+        // 永久屏蔽模式拥有最高优先级：即使之前正在放风，开启后也立刻锁定且不提供放风入口
+        if (config.permanentBlockMode) {
             return GateDecision.Block(
                 reason = BlockReason.TIMER_DISABLED,
                 dailyUsedMinutes = todayUsage.browsedMinutes,
@@ -123,6 +116,14 @@ object DisciplineEngine {
                 interceptedToday = todayUsage.interceptedCount
             )
         }
+
+        val browseLeft = browseRemainingMs(snapshot, nowWallMs, nowElapsedMs)
+        if (browseLeft > 0L) {
+            return GateDecision.Allow(browseRemainingMs = browseLeft, isFromTimer = true)
+        }
+
+        val cdLeft = cooldownRemainingMs(snapshot, nowWallMs, nowElapsedMs)
+        val curfewWindow = "${TimeFormatter.formatClockMinute(config.curfewStartMinute)} - ${TimeFormatter.formatClockMinute(config.curfewEndMinute)}"
 
         if (config.curfewEnabled && isInCurfew(minuteOfDay, config.curfewStartMinute, config.curfewEndMinute)) {
             return GateDecision.Block(

@@ -72,10 +72,10 @@ fun RulesTab(
                 subtitle = s.sectionBrowseCooldownSubtitle
             ) {
                 SwitchRow(
-                    title = s.toggleTimerTitle,
-                    subtitle = s.toggleTimerSubtitle,
-                    checked = config.timerEnabled,
-                    onCheckedChange = { onUpdateConfig(config.copy(timerEnabled = it)) }
+                    title = s.togglePermanentBlockTitle,
+                    subtitle = s.togglePermanentBlockSubtitle,
+                    checked = config.permanentBlockMode,
+                    onCheckedChange = { onUpdateConfig(config.copy(timerEnabled = !it)) }
                 )
 
                 AnimatedVisibility(visible = config.timerEnabled) {
