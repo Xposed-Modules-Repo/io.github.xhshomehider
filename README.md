@@ -1,47 +1,38 @@
-# 小红书首页屏蔽
+# 小红书首页屏蔽（XHS Home Hider）
 
-一个 LSPosed/Xposed 模块，隐藏小红书（`com.xingin.xhs`）首页的推荐瀑布流，把它当搜索引擎用。
+**简体中文** | [English](README_EN.md)
 
-搜索、个人主页、消息、笔记详情都不受影响。自带开关，默认开启。
+一个 LSPosed / Xposed 自律模块：屏蔽小红书首页的被动推送信息流，避免无止境刷笔记；主动搜索、私信消息、个人主页与笔记详情均不受影响。
 
-## 安全
+<p align="center">
+  <img src="docs/screenshots/shield.png" width="240" alt="日间极简纸白遮罩" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/cooldown.png" width="240" alt="2 小时冷静期锁定" />
+</p>
 
-- 只做客户端 UI 隐藏（把首页 feed 设为 `GONE`）。
-- 不碰网络层、不改埋点/签名/加密、不碰登录和 Native。
-- 作用域只针对小红书，全程 try-catch，不会让 App 崩溃。
+## 功能
 
-> 纯 UI 隐藏风险很低，但不保证 100% 安全，请自行评估。
+- **深浅自适应屏蔽**：屏蔽发现、分类频道、关注（可选放行）、直播广场与视频流，自动跟随小红书日间纸白 / 夜间纯黑主题并防止后台漏音。
+- **限时放风**：默认单次 15 分钟（自定义上限 30 分钟），结束后强制锁定 2 小时，支持随时提前结束。
+- **可选约束**：支持每日总配额上限与夜间/专注宵禁（默认关闭）。
+- **原生体验**：Material 3 界面、中英双语切换，全部配置零重启热同步生效。
 
 ## 使用
 
-1. 安装 APK（见 [Releases](../../releases)）。
-2. 在 LSPosed 启用模块，作用域只勾「小红书」。
-3. 彻底退出小红书后重新打开。
-
-想临时恢复推荐：打开「小红书首页屏蔽」App 关掉开关，再重启小红书。
+1. 前往 [Releases](../../releases) 下载安装 APK。
+2. 在 LSPosed 启用模块，作用域仅勾选 **小红书**。
+3. 彻底退出并重启小红书即可生效。
 
 ## 编译
 
-需要 JDK 17 + Android SDK。
+需要 JDK 17+ 与 Android SDK（API 35）：
 
 ```bash
-./gradlew assembleDebug
-# 产物：app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest assembleDebug
 ```
 
-## 适配新版本
+## 说明与协议
 
-小红书更新后若失效，基本只改 `Config.kt`：
-
-1. 把 `DIAGNOSTIC` 改成 `true`，编译安装。
-2. 跑 `adb logcat -s XHSHomeHider`，进小红书首页看日志里的 `frag=` 真实 Fragment 类名。
-3. 把能区分首页的关键字补到 `HOME_FEED_FRAGMENT_KEYWORDS`，改回 `DIAGNOSTIC=false`，重新编译。
-
-工作原理：按未混淆的 Fragment 类名（`homepage.explorefeed.*`）定位首页瀑布流并隐藏；
-类名万一变了，还有结构兜底（`StaggeredGridLayoutManager` + 最外层 `ViewPager.currentItem == 首页`）。
-
-已在小红书 9.31.2 实测可用。
-
-## 许可证
-
-[GPL-3.0](LICENSE)
+- 支持 Android 8.1 至 17、LSPosed v1.9 至 v2.x，已在小红书 `9.56.0` 实测通过。
+- 第三方个人开源工具，与小红书官方无任何关联；零联网、零数据收集，仅供个人数字健康使用。
+- 开源协议：[GPL-3.0](LICENSE)

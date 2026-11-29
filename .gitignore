@@ -3,8 +3,9 @@
 /app/build/
 **/build/
 
-# Gradle
+# Gradle & Kotlin
 .gradle/
+.kotlin/
 !gradle/wrapper/gradle-wrapper.jar
 
 # Local config (machine-specific, contains local SDK path)
@@ -28,4 +29,5 @@ signing.properties
 # Misc temp
 *.log
 *.png
+!docs/screenshots/*.png
 ui_dump.xml

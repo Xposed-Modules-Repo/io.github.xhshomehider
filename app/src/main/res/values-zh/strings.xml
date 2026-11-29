@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小红书首页屏蔽</string>
+    <string name="xposed_description">自适应深浅色极简遮罩与静音屏蔽小红书首页推送流，保留搜索、私信、主页与笔记详情；支持限时放风、强制冷静期与 Material 3 自律面板。</string>
+</resources>

@@ -1,4 +1,4 @@
-# 保留 Xposed 入口类与所有公开方法，防止被改名导致 LSPosed 加载失败
+# 保留 Xposed 入口类与模块包下所有类，防止被混淆导致 LSPosed 加载失败
 -keep class io.github.xhshomehider.HookEntry { *; }
 -keep class io.github.xhshomehider.** { *; }
 

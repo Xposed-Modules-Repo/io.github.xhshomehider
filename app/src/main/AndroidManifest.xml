@@ -1,39 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- 查询本机已安装小红书版本，仅用于主页诊断展示，不访问网络 -->
+    <queries>
+        <package android:name="com.xingin.xhs" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:label="@string/app_name"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:theme="@style/Theme.XhsHomeHider">
 
-        <!-- ===================== Xposed 模块声明 ===================== -->
-        <!-- 标记这是一个 Xposed 模块 -->
+        <!-- ===================== Xposed / LSPosed 模块元数据 ===================== -->
         <meta-data
             android:name="xposedmodule"
             android:value="true" />
-        <!-- 模块描述（显示在 LSPosed 管理器里） -->
         <meta-data
             android:name="xposeddescription"
             android:value="@string/xposed_description" />
-        <!-- 最低 Xposed 版本，93 对应现代 LSPosed -->
         <meta-data
             android:name="xposedminversion"
             android:value="93" />
-        <!-- 默认作用域：仅小红书。安装后 LSPosed 会据此自动勾选作用域 -->
         <meta-data
             android:name="xposedscope"
             android:resource="@array/xposed_scope" />
 
-        <!-- ===================== 模块开关界面 ===================== -->
+        <!-- ===================== Material 3 设置主界面（LSPosed 管理器直达） ===================== -->
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
             android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
             </intent-filter>
         </activity>
+
+        <!-- 桌面启动图标别名：默认显示，可在设置页一键隐藏/恢复 -->
+        <activity-alias
+            android:name=".LauncherAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".SettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- ===================== 跨进程双向配置与统计桥 ===================== -->
+        <provider
+            android:name=".ipc.BridgeProvider"
+            android:authorities="io.github.xhshomehider.config"
+            android:exported="true" />
     </application>
 
 </manifest>
